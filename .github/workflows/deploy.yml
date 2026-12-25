@@ -31,5 +31,7 @@ jobs:
         with:
           path: dist
 
+      - run: sleep 120
+
       - id: deployment
         uses: actions/deploy-pages@v4
