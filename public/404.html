@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting… | AIOps Learning Lab</title>
+    <script>
+      (function () {
+        var validRoutes = [
+          'fundamentals',
+          'how-it-works',
+          'maturity',
+          'types',
+          'benefits',
+          'implementation',
+          'gemini-assist',
+          'cloud-architecture',
+          'simulation',
+          'assessment',
+          'references',
+        ];
+        var parts = window.location.pathname.split('/').filter(Boolean);
+        var last = parts[parts.length - 1] || '';
+        var isRoute = validRoutes.indexOf(last) !== -1;
+        var baseParts = isRoute ? parts.slice(0, -1) : parts;
+        var basePath = baseParts.length > 0 ? '/' + baseParts.join('/') + '/' : '/';
+        var target = isRoute ? basePath + '#/' + last : basePath;
+        window.location.replace(target);
+      })();
+    </script>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem; color: #0b1f3a;">
+    <p>Redirecting to AIOps Learning Lab…</p>
+    <p><a href="./">Return to Home</a></p>
+  </body>
+</html>
